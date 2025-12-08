@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "cd gitpulse && npm run dev",
+    "build": "cd gitpulse && npm run build",
+    "preview": "cd gitpulse && npm run preview",
+    "install": "cd gitpulse && npm install"
   },
   "dependencies": {
     "react": "^18.2.0",
