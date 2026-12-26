@@ -196,7 +196,7 @@ const aliases={ 'JavaScript':['javascript','js'], 'TypeScript':['typescript','ts
 const catalog=new Set([...Object.values(lang),...Object.values(jsDeps),...Object.values(pyDeps),...Object.keys(aliases),'Docker','Terraform','GitHub Actions','Spring Boot','Kubernetes tooling','JUnit','Prisma','WebSockets','Linux','System Design','Git','Kafka','RabbitMQ','Microservices','OAuth']);
 const escapeRegex=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 export function matchJob(description, skills) {
-  const found=[...catalog].filter(skill=>(aliases[skill]||[skill]).some(alias=>new RegExp('(^|[^a-z0-9])'+escapeRegex(alias.toLowerCase())+'(?=$|[^a-z0-9])','i').test(description)));
+  const found=[...catalog].filter(skill=>(aliases[skill]||[skill]).some(alias=>new RegExp((alias==='js'||alias==='ts'?'(^|[^a-z0-9.])':'(^|[^a-z0-9])')+escapeRegex(alias.toLowerCase())+'(?=$|[^a-z0-9])','i').test(description)));
   // Avoid counting standalone JavaScript as Java, or plus/hash languages as C.
   const detected=found.filter(x=>x!=='C'||/(^|[^a-z0-9])c(?![+#])(?=$|[^a-z0-9])/i.test(description));
   const bySkill=new Map(skills.map(s=>[s.skill,s]));
